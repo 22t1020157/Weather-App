@@ -166,7 +166,7 @@ class AppDrawer extends StatelessWidget {
                 _infoTile(
                   Icons.code,
                   'GitHub',
-  '               https://github.com/22t1020157/Weather-App',
+                  'https://github.com/22t1020157/Weather-App',
               ),
 
                 const SizedBox(height: 8),
