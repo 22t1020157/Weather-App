@@ -2,16 +2,9 @@ import 'package:flutter/material.dart';
 import '../models/user_model.dart';
 import '../services/storage_service.dart';
 import '../screens/login_screen.dart';
-import 'package:url_launcher/url_launcher.dart';
+
 
 class AppDrawer extends StatelessWidget {
-  Future<void> _openGithub() async {
-  final uri = Uri.parse('https://github.com/22t1020157/Weather-App');
-
-  if (await canLaunchUrl(uri)) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
-}
   final UserModel user;
 
   const AppDrawer({super.key, required this.user});
@@ -170,40 +163,11 @@ class AppDrawer extends StatelessWidget {
                   'Ứng dụng xem thời tiết hiện tại và dự báo 7 ngày, '
                       'hỗ trợ tìm kiếm thành phố toàn cầu',
                 ),
-                Padding(
-  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-  child: InkWell(
-    onTap: _openGithub,
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(Icons.code, size: 17, color: Colors.grey.shade600),
-        const SizedBox(width: 10),
-        SizedBox(
-          width: 76,
-          child: Text(
-            'GitHub',
-            style: TextStyle(
-              color: Colors.grey.shade600,
-              fontSize: 13,
-            ),
-          ),
-        ),
-        const Expanded(
-          child: Text(
-            'https://github.com/22t1020157/Weather-App',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: Colors.blue,
-              decoration: TextDecoration.underline,
-            ),
-          ),
-        ),
-      ],
-    ),
-  ),
-),
+                _infoTile(
+                  Icons.code,
+                  'GitHub',
+  '               https://github.com/22t1020157/Weather-App',
+              ),
 
                 const SizedBox(height: 8),
                 const Divider(),
